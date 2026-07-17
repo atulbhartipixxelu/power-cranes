@@ -18,12 +18,12 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body>
+<body class="page-home">
 
-    <!-- ===================== HEADER / NAVBAR ===================== -->
+    <!-- ===================== HEADER ===================== -->
     <header class="header" id="header">
         <div class="container header__inner">
-                <a href="index.html" class="logo">
+            <a href="index.html" class="logo">
                 <img src="assets/img/logo.png" alt="Power Cranes" />
             </a>
 
@@ -32,10 +32,10 @@
                     <ul class="nav__list">
                         <li><a href="index.html" class="nav__link active">Home</a></li>
                         <li><a href="about.html" class="nav__link">About</a></li>
-                        <li><a href="#services" class="nav__link">Services</a></li>
-                        <li><a href="#contact" class="nav__link">Contact</a></li>
+                        <li><a href="services.html" class="nav__link">Services</a></li>
+                        <li><a href="contact.html" class="nav__link">Contact</a></li>
                     </ul>
-                </nav><a href="#contact" class="nav__cta">Get a Quote</a>
+                </nav><a href="contact.html#appointment" class="nav__cta">Get a Quote</a>
             </div>
 
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -163,7 +163,7 @@
         <div class="container">
             <div class="services__head reveal">
                 <h2 class="services__title">Complete Heavy Equipment <br /> Rental Solutions</h2>
-                <a href="#contact" class="services__cta">
+                <a href="services.html" class="services__cta">
                     View All Services
                     <span class="services__cta-tail" aria-hidden="true">&gt;&gt;&gt;</span>
                 </a>
@@ -338,9 +338,8 @@
     <!-- ===================== FOOTER ===================== -->
     <footer class="footer">
         <div class="container footer__grid">
-            <!-- Brand -->
             <div class="footer__col footer__col--brand">
-                <a href="#home" class="footer__logo">
+                <a href="index.html" class="footer__logo">
                     <img src="assets/img/logo.png" alt="Power Cranes" />
                 </a>
                 <p class="footer__text">Power Hook Transport LLC has successfully supported numerous projects throughout the UAE</p>
@@ -352,21 +351,18 @@
                 </div>
             </div>
 
-            <!-- Useful Links -->
             <div class="footer__col footer__col--links">
                 <h4 class="footer__title">Useful Links</h4>
                 <ul class="footer__links">
                     <li><a href="index.html"><span>Home</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
                     <li><a href="about.html"><span>About Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
-                    <li><a href="#services"><span>Services</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
-                    <li><a href="#contact"><span>Contact Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    <li><a href="services.html"><span>Services</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    <li><a href="contact.html"><span>Contact Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
                 </ul>
             </div>
 
-            <!-- Contact -->
             <div class="footer__col footer__col--contact">
                 <h4 class="footer__title">Contact Us</h4>
-
                 <div class="footer__address">
                     <span class="footer__info-label">Our Address</span>
                     <p>
@@ -375,7 +371,6 @@
                         Dubai, UAE - P.O. Box: 95051
                     </p>
                 </div>
-
                 <div class="footer__contact-row">
                     <div class="footer__contact-item">
                         <span class="footer__info-label">Send E-Mail</span>
@@ -389,12 +384,10 @@
                 </div>
             </div>
         </div>
-
         <div class="footer__watermark" aria-hidden="true">Power Cranes</div>
     </footer>
 
-    <!-- Back to top -->
-    <a href="#home" class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+    <a href="#header" class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
 
     <script src="js/main.js"></script>
 </body>

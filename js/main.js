@@ -22,48 +22,29 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    /* ---------- Header shadow + back-to-top on scroll ---------- */
+    /* ---------- Header sticky on scroll (smooth) + back-to-top ---------- */
     const header = document.getElementById("header");
     const toTop = document.getElementById("toTop");
 
-    window.addEventListener("scroll", function () {
+    function updateStickyHeader() {
+        if (!header) return;
         if (window.scrollY > 40) {
             header.classList.add("scrolled");
         } else {
             header.classList.remove("scrolled");
         }
 
+        if (!toTop) return;
         if (window.scrollY > 500) {
             toTop.classList.add("show");
         } else {
             toTop.classList.remove("show");
         }
-    });
-
-    /* ---------- Active nav link on scroll (home page hash sections) ---------- */
-    if (!document.body.classList.contains("page-about")) {
-        const sections = document.querySelectorAll("section[id]");
-        const navLinks = document.querySelectorAll(".nav__link");
-
-        window.addEventListener("scroll", function () {
-            let current = "";
-            sections.forEach(function (section) {
-                const top = section.offsetTop - 120;
-                if (window.scrollY >= top) {
-                    current = section.getAttribute("id");
-                }
-            });
-
-            navLinks.forEach(function (link) {
-                const href = link.getAttribute("href") || "";
-                if (!href.startsWith("#")) return;
-                link.classList.remove("active");
-                if (href === "#" + current) {
-                    link.classList.add("active");
-                }
-            });
-        });
     }
+
+    updateStickyHeader();
+    window.addEventListener("scroll", updateStickyHeader, { passive: true });
+    window.addEventListener("load", updateStickyHeader);
 
     /* ---------- About page tabs ---------- */
     const aboutTabs = document.querySelectorAll(".about-tab");
@@ -84,6 +65,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     panel.classList.toggle("is-active", match);
                     if (match) {
                         panel.removeAttribute("hidden");
+                        /* keep same collage design visible on every tab */
+                        panel.querySelectorAll(".reveal").forEach(function (el) {
+                            el.classList.add("visible");
+                        });
                     } else {
                         panel.setAttribute("hidden", "");
                     }

@@ -27,10 +27,10 @@
                     <ul class="nav__list">
                         <li><a href="index.html" class="nav__link">Home</a></li>
                         <li><a href="about.html" class="nav__link active">About</a></li>
-                        <li><a href="index.html#services" class="nav__link">Services</a></li>
-                        <li><a href="#contact" class="nav__link">Contact</a></li>
+                        <li><a href="services.html" class="nav__link">Services</a></li>
+                        <li><a href="contact.html" class="nav__link">Contact</a></li>
                     </ul>
-                </nav><a href="#contact" class="nav__cta">Get a Quote</a>
+                </nav><a href="contact.html#appointment" class="nav__cta">Get a Quote</a>
             </div>
 
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -40,8 +40,7 @@
     </header>
 
     <!-- ===================== PAGE HERO ===================== -->
-    <section class="page-hero">
-        <div class="page-hero__bg" style="background-image: url('assets/img/hero-banner.jpg');"></div>
+    <section class="page-hero" style="background-image: url('assets/img/aboutbanner.png');">
         <div class="container page-hero__inner reveal">
             <h1 class="page-hero__title">ABOUT US</h1>
             <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -50,56 +49,56 @@
                 <span class="breadcrumb__current">ABOUT US</span>
             </nav>
         </div>
-        <div class="page-hero__slash" aria-hidden="true"></div>
     </section>
 
     <!-- ===================== COMPANY INTRO + TABS ===================== -->
     <section class="about-intro section">
         <div class="container">
             <div class="about-intro__head reveal">
-                <span class="about-intro__eyebrow">ABOUT US</span>
-                <h2 class="about-intro__title">POWER HOOK TRANSPORT LLC <span>(POWER CRANES)</span></h2>
+                <h2 class="about-intro__title">POWER HOOK TRANSPORT LLC <br /><span>(POWER CRANES)</span></h2>
             </div>
 
             <div class="about-tabs reveal" role="tablist" aria-label="Company information">
-                <button type="button" class="about-tab is-active" role="tab" aria-selected="true" data-tab="overview">Company Overview</button>
-                <button type="button" class="about-tab" role="tab" aria-selected="false" data-tab="strategy">Company Strategy</button>
-                <button type="button" class="about-tab" role="tab" aria-selected="false" data-tab="vision">Our Vision &amp; Mission</button>
+                <button type="button" class="about-tab is-active" role="tab" aria-selected="true" data-tab="overview"><span>Company Overview</span></button>
+                <button type="button" class="about-tab" role="tab" aria-selected="false" data-tab="strength"><span>Company Strength</span></button>
+                <button type="button" class="about-tab" role="tab" aria-selected="false" data-tab="vision"><span>Our Mission &amp; Vision</span></button>
             </div>
 
             <!-- Tab: Overview -->
             <div class="about-panel is-active" id="panel-overview" role="tabpanel">
                 <div class="about-panel__grid">
                     <div class="about-panel__media reveal">
-                        <img src="assets/img/f4.jpg" alt="Yellow mobile crane at construction site" />
+                        <img class="about-panel__img about-panel__img--back" src="assets/img/over-view-image.png" alt="Construction site with cranes" />
+                        <img class="about-panel__img about-panel__img--front track-img" src="assets/img/truck.png" alt="Power Crane truck" />
                     </div>
                     <div class="about-panel__content reveal">
                         <span class="about-panel__label">COMPANY OVERVIEW</span>
                         <h3 class="about-panel__heading">LEADING PROVIDER OF HEAVY LIFTING, MOBILE CRANE RENTAL, AND EQUIPMENT SOLUTIONS ACROSS THE UNITED ARAB EMIRATES.</h3>
-                        <p>Power Hook Transport LLC (Power Cranes) delivers professional heavy lifting and mobile crane rental for construction, industrial and infrastructure projects. Our team combines modern equipment with certified operators to keep every lift safe, precise and on schedule.</p>
-                        <p>From short-term rentals to long-running site support, we focus on reliability, transparent pricing and 24/7 coordination — so your project never waits on the lift.</p>
+                        <p>With a strong commitment to safety, reliability, and operational excellence, we support construction, infrastructure, industrial, oil &amp; gas, and commercial projects throughout the UAE.</p>
+                        <p>Over the years, we have built a reputation for delivering professional lifting solutions through our modern fleet, experienced operators, and dedicated project support team.</p>
                         <ul class="about-checks">
-                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Proactive, safely operated products</li>
-                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Ensuring compliance, reliability, and precision</li>
+                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Empowering Modern Businesses with Flexible</li>
+                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Delivering Speed, Reliability, and Precision</li>
                         </ul>
                     </div>
                 </div>
             </div>
 
-            <!-- Tab: Strategy -->
-            <div class="about-panel" id="panel-strategy" role="tabpanel" hidden>
+            <!-- Tab: Strength -->
+            <div class="about-panel" id="panel-strength" role="tabpanel" hidden>
                 <div class="about-panel__grid">
                     <div class="about-panel__media reveal">
-                        <img src="assets/img/f5.jpg" alt="Crane operations on site" />
+                        <img class="about-panel__img about-panel__img--back" src="assets/img/over-view-image.png" alt="Construction site with cranes" />
+                        <img class="about-panel__img about-panel__img--front track-img" src="assets/img/truck.png" alt="Power Crane truck" />
                     </div>
                     <div class="about-panel__content reveal">
-                        <span class="about-panel__label">COMPANY STRATEGY</span>
-                        <h3 class="about-panel__heading">GROWING A STRONGER FLEET AND DEEPER CLIENT PARTNERSHIPS ACROSS EVERY EMIRATE.</h3>
-                        <p>Our strategy is built around readiness — expanding a well-maintained fleet, investing in operator training, and making mobilization faster for projects of every scale.</p>
-                        <p>We partner early with contractors and project managers to plan lifts, reduce risk and deliver equipment that matches real site conditions — not just catalogue specs.</p>
+                        <span class="about-panel__label">COMPANY STRENGTH</span>
+                        <h3 class="about-panel__heading">A MODERN FLEET, CERTIFIED TEAMS, AND PROVEN DELIVERY ACROSS EVERY EMIRATE.</h3>
+                        <p>Our strength comes from well-maintained equipment, skilled operators, and a support system that keeps projects moving — from first quote to final demobilization.</p>
+                        <p>We invest in training, inspection, and mobilization speed so every client gets reliable lifting capacity when and where they need it.</p>
                         <ul class="about-checks">
-                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Continuous fleet modernization</li>
-                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> On-time mobilization &amp; site support</li>
+                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Continuous Fleet Modernization</li>
+                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> On-Time Mobilization &amp; Site Support</li>
                         </ul>
                     </div>
                 </div>
@@ -109,16 +108,17 @@
             <div class="about-panel" id="panel-vision" role="tabpanel" hidden>
                 <div class="about-panel__grid">
                     <div class="about-panel__media reveal">
-                        <img src="assets/img/f2.jpg" alt="Heavy equipment at work" />
+                        <img class="about-panel__img about-panel__img--back" src="assets/img/over-view-image.png" alt="Construction site with cranes" />
+                        <img class="about-panel__img about-panel__img--front track-img" src="assets/img/truck.png" alt="Power Crane truck" />
                     </div>
                     <div class="about-panel__content reveal">
-                        <span class="about-panel__label">VISION &amp; MISSION</span>
+                        <span class="about-panel__label">MISSION &amp; VISION</span>
                         <h3 class="about-panel__heading">TO BE THE MOST TRUSTED HEAVY LIFTING PARTNER IN THE UAE.</h3>
                         <p><strong>Vision:</strong> Set the regional standard for safe, responsive and professional crane rental — where every client gets equipment they can rely on and a team that stands behind the lift.</p>
                         <p><strong>Mission:</strong> Deliver high-quality, cost-effective lifting solutions with certified people, rigorously maintained machines, and uncompromising safety practices on every project.</p>
                         <ul class="about-checks">
-                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Safety first on every deployment</li>
-                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Long-term partnerships built on delivery</li>
+                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Safety First On Every Deployment</li>
+                            <li><span class="about-checks__icon"><i class="fa-solid fa-check"></i></span> Long-Term Partnerships Built On Delivery</li>
                         </ul>
                     </div>
                 </div>
@@ -156,7 +156,7 @@
 
     <!-- ===================== VALUES / STRIVE ===================== -->
     <!-- ===================== FEATURES / STRIVE (same as home) ===================== -->
-    <section class="features section">
+    <section class="features section about ">
         <div class="container">
             <div class="section__head reveal">
                 <h2 class="section__title">WE CONTINUOUSLY STRIVE <br /> TO EXCEED CLIENT EXPECTATIONS</h2>
@@ -213,7 +213,7 @@
 
     <!-- ===================== WHY CHOOSE US ===================== -->
     <section class="about-why">
-        <div class="about-why__bg" style="background-image: url('assets/img/cllection.png');"></div>
+        <div class="about-why__bg" style="background-image: url('assets/img/banner-trust.png');"></div>
         <div class="container about-why__inner">
             <div class="about-why__copy reveal">
                 <span class="about-why__eyebrow">WHY CHOOSE US</span>
@@ -234,7 +234,6 @@
                 <article class="why-card reveal"><span class="why-card__num">10</span><i class="fa-solid fa-award"></i><h3>Strong Industry Reputation</h3></article>
             </div>
         </div>
-        <div class="about-why__slash" aria-hidden="true"></div>
     </section>
 
     <!-- ===================== EQUIPMENT BRANDS ===================== -->
@@ -284,10 +283,10 @@
                     <div class="brand-logo">Hyster</div>
                 </div>
             </div>
-
+<!-- 
             <div class="about-brands__banner reveal">
                 <img src="assets/img/wp15252559.png" alt="Power Cranes equipment on the road" />
-            </div>
+            </div> -->
         </div>
     </section>
 
@@ -352,8 +351,8 @@
                 <ul class="footer__links">
                     <li><a href="index.html"><span>Home</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
                     <li><a href="about.html"><span>About Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
-                    <li><a href="index.html#services"><span>Services</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
-                    <li><a href="#contact"><span>Contact Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    <li><a href="services.html"><span>Services</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    <li><a href="contact.html"><span>Contact Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
                 </ul>
             </div>
 

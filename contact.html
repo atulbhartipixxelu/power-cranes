@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact Power Cranes — get in touch for heavy lifting, mobile crane rental and equipment solutions across the UAE." />
+    <title>Contact Us | Power Cranes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="page-contact">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo.png" alt="Power Cranes" />
+            </a>
+
+            <div class="header__menu" id="nav">
+                <nav class="nav" aria-label="Main">
+                    <ul class="nav__list">
+                        <li><a href="index.html" class="nav__link">Home</a></li>
+                        <li><a href="about.html" class="nav__link">About</a></li>
+                        <li><a href="services.html" class="nav__link">Services</a></li>
+                        <li><a href="contact.html" class="nav__link active">Contact</a></li>
+                    </ul>
+                </nav><a href="contact.html#appointment" class="nav__cta">Get a Quote</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================== PAGE HERO (same as About) ===================== -->
+    <section class="page-hero" style="background-image: url('assets/img/aboutbanner.png');">
+        <div class="container page-hero__inner reveal">
+            <h1 class="page-hero__title">CONTACT US</h1>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">HOME</a>
+                <span class="breadcrumb__sep" aria-hidden="true">&raquo;</span>
+                <span class="breadcrumb__current">CONTACT US</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ===================== REACH US / GET IN TOUCH ===================== -->
+    <section class="contact-reach section">
+        <div class="container contact-reach__grid">
+            <div class="contact-reach__media reveal">
+                <img src="assets/img/wp15252559.png" alt="Yellow mobile crane" />
+            </div>
+
+            <div class="contact-reach__content reveal">
+                <span class="contact-reach__label">REACH US</span>
+                <h2 class="contact-reach__title">GET IN TOUCH WITH OUR TEAM</h2>
+                <p class="contact-reach__text">We're here to help! Whether you have questions, need support, or want to discuss your next lift — don't hesitate to contact us.</p>
+
+                <div class="contact-cards">
+                    <a href="mailto:info@powercranes.ae" class="contact-card">
+                        <span class="contact-card__icon"><i class="fa-solid fa-envelope"></i></span>
+                        <div class="contact-card__body">
+                            <strong>info@powercranes.ae</strong>
+                            <span>Feel free to email us anytime</span>
+                        </div>
+                    </a>
+
+                    <div class="contact-card">
+                        <span class="contact-card__icon"><i class="fa-solid fa-phone"></i></span>
+                        <div class="contact-card__body">
+                            <strong>
+                                <a href="tel:+971554466520">+971 55 446 6520</a>
+                                <span class="contact-card__sep">|</span>
+                                <a href="tel:+97143335193">+971 4 333 5193</a>
+                            </strong>
+                            <span>Call us anytime</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-card contact-card--address">
+                        <span class="contact-card__icon"><i class="fa-solid fa-location-dot"></i></span>
+                        <div class="contact-card__body contact-card__body--split">
+                            <div>
+                                <em>Office</em>
+                                <p>Property Investment Office 4-S1, Dubai Investment Park First (DIP 1), Dubai, UAE - P.O. Box: 95051</p>
+                            </div>
+                            <div>
+                                <em>Yard</em>
+                                <p>Industrial Area 13, Garage 26, Sharjah, UAE</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== APPOINTMENT ===================== -->
+    <section class="appointment" id="appointment">
+        <div class="appointment__media reveal">
+            <img src="assets/img/wp15252559.png" alt="Yellow mobile crane" />
+        </div>
+        <div class="appointment__slash" aria-hidden="true"></div>
+
+        <div class="container appointment__inner reveal">
+            <div class="appointment__head">
+                <span class="appointment__label">Reach Us</span>
+                <h2 class="appointment__title">Get Appointment From Our Experts</h2>
+            </div>
+
+            <form class="appointment__form" onsubmit="return false;">
+                <div class="form__row">
+                    <div class="form__group">
+                        <span class="form__check"><i class="fa-solid fa-check"></i></span>
+                        <input type="text" placeholder="NAME" required />
+                    </div>
+                    <div class="form__group">
+                        <span class="form__check"><i class="fa-solid fa-check"></i></span>
+                        <input type="email" placeholder="EMAIL" required />
+                    </div>
+                    <div class="form__group">
+                        <span class="form__check"><i class="fa-solid fa-check"></i></span>
+                        <input type="tel" placeholder="PHONE" required />
+                    </div>
+                </div>
+                <div class="form__group form__group--full">
+                    <span class="form__check"><i class="fa-solid fa-check"></i></span>
+                    <textarea rows="4" placeholder="MESSAGE"></textarea>
+                </div>
+                <button type="submit" class="appointment__submit">
+                    Submit
+                    <span class="appointment__submit-tail" aria-hidden="true">&gt;&gt;&gt;</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="footer__logo">
+                    <img src="assets/img/logo.png" alt="Power Cranes" />
+                </a>
+                <p class="footer__text">Power Hook Transport LLC has successfully supported numerous projects throughout the UAE</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer__col footer__col--links">
+                <h4 class="footer__title">Useful Links</h4>
+                <ul class="footer__links">
+                    <li><a href="index.html"><span>Home</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    <li><a href="about.html"><span>About Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    <li><a href="services.html"><span>Services</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                    <li><a href="contact.html"><span>Contact Us</span><i class="fa-solid fa-arrow-right-long"></i></a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--contact">
+                <h4 class="footer__title">Contact Us</h4>
+                <div class="footer__address">
+                    <span class="footer__info-label">Our Address</span>
+                    <p>
+                        Property Investment Office 4-S1,<br />
+                        Dubai Investment Park First (DIP 1),<br />
+                        Dubai, UAE - P.O. Box: 95051
+                    </p>
+                </div>
+                <div class="footer__contact-row">
+                    <div class="footer__contact-item">
+                        <span class="footer__info-label">Send E-Mail</span>
+                        <a href="mailto:info@powercranes.ae">info@powercranes.ae</a>
+                    </div>
+                    <div class="footer__contact-item">
+                        <span class="footer__info-label">Make a Call</span>
+                        <a href="tel:+971554466520">+971 55 446 6520</a>
+                        <a href="tel:+97143335193">+971 4 333 5193</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer__watermark" aria-hidden="true">Power Cranes</div>
+    </footer>
+
+    <a href="#header" class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

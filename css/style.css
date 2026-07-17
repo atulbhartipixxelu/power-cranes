@@ -27,6 +27,8 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-y: scroll; /* scrollbar space always reserved Ã¢â‚¬â€ stops header jump */
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -173,22 +175,30 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================================
-   HEADER  — pixel-perfect (compact nav bar + slant CTA)
+   HEADER Ã¢â‚¬â€ fixed over banner, same on all pages, smooth sticky
    ========================================================= */
 .header {
     position: fixed;
     top: 0;
     left: 0;
+    right: 0;
     width: 100%;
-    z-index: 999;
+    height: 96px;
+    z-index: 1000;
     background: transparent;
-    transition: var(--transition);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
 .header.scrolled {
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
     background: rgba(23, 24, 28, 0.98);
-    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .header__inner {
@@ -231,7 +241,7 @@ h1, h2, h3, h4 {
 /*
   Right cluster (measured from design crop):
   - menu 52px, vertically centered in 96px header
-  - orange top line spans nav → meets CTA tip (menu border + CTA overlaps)
+  - orange top line spans nav ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ meets CTA tip (menu border + CTA overlaps)
   - CTA left slant: top flush left, bottom inset 33px
 */
 .header__menu {
@@ -340,6 +350,7 @@ h1, h2, h3, h4 {
    ========================================================= */
 .hero {
     position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -525,7 +536,7 @@ h1, h2, h3, h4 {
     transition: opacity 0.4s ease;
 }
 
-/* Image sits absolute — no layout jump */
+/* Image sits absolute ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â no layout jump */
 .feature-card__media {
     position: absolute;
     top: 14px;
@@ -592,6 +603,7 @@ h1, h2, h3, h4 {
     color: var(--dark);
     padding: 28px 24px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    border-color: #f39b19;
 }
 
 .features__grid:hover .feature-card--active:not(:hover)::after {
@@ -615,7 +627,7 @@ h1, h2, h3, h4 {
 }
 
 /* =========================================================
-   OVERVIEW (Company Overview) — dark skyline top + white bottom
+   OVERVIEW (Company Overview) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â dark skyline top + white bottom
    ========================================================= */
 .overview {
     position: relative;
@@ -656,7 +668,7 @@ h1, h2, h3, h4 {
     padding: 0 20px 100px;
 }
 
-/* ---- Single collage image — attached to section top ---- */
+/* ---- Single collage image ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â attached to section top ---- */
 .overview__images {
     position: relative;
     margin: 0;
@@ -764,7 +776,7 @@ h1, h2, h3, h4 {
     letter-spacing: 0.4px;
 }
 
-/* Know More — pointed right, black text + white >>> */
+/* Know More ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â pointed right, black text + white >>> */
 .overview__btn {
     display: inline-flex;
     align-items: center;
@@ -803,7 +815,7 @@ img.step__arrow {
 }
 
 /* =========================================================
-   SERVICES  — banner bg + full-width card slider
+   SERVICES  ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â banner bg + full-width card slider
    ========================================================= */
    .services {
     position: relative;
@@ -1030,7 +1042,7 @@ img.step__arrow {
     color: #fff;
 }
 
-/* Number badge — bottom center */
+/* Number badge ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â bottom center */
 .step__num {
     position: absolute;
     left: 50%;
@@ -1102,6 +1114,7 @@ section#steps {
     background: url("../assets/img/last-banner.png") center center / 150% no-repeat;
     padding: 130px 0;
     background-size: 100% 100%;
+    background-color: #f4f5f7;
 }
 /* Top crane image with large rounded corners */
 .appointment__media {
@@ -1227,7 +1240,7 @@ section#steps {
     box-shadow: 0 0 0 3px rgba(246, 161, 31, 0.35);
 }
 
-/* Submit — orange, clipped bottom-right, white >>> */
+/* Submit ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â orange, clipped bottom-right, white >>> */
 .appointment__submit {
     display: inline-flex;
     align-items: center;
@@ -1520,29 +1533,15 @@ section#steps {
 /* --- Page hero / breadcrumb --- */
 .page-hero {
     position: relative;
-    min-height: 340px;
+    z-index: 1;
+    min-height: 450px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    background: var(--dark);
-}
-
-.page-hero__bg {
-    position: absolute;
-    inset: 0;
+    background: #f4f5f7;
+    background-position: top;
     background-size: cover;
-    background-position: center;
-    filter: grayscale(0.35) brightness(0.45);
-    transform: scale(1.04);
-}
-
-.page-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(10, 11, 14, 0.55) 0%, rgba(10, 11, 14, 0.72) 100%);
-    pointer-events: none;
+    background-repeat: round;
 }
 
 .page-hero__inner {
@@ -1601,71 +1600,74 @@ section#steps {
     z-index: 3;
 }
 
-/* --- Company intro --- */
-.about-intro {
-    padding-top: 70px;
-    background: #fff;
-}
-
+/* --- Company intro / tabs (design match) --- */
 .about-intro__head {
+    text-align: center;
     margin-bottom: 28px;
-}
-
-.about-intro__eyebrow {
-    display: inline-block;
-    font-family: "Oswald", sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--orange);
-    margin-bottom: 8px;
 }
 
 .about-intro__title {
     font-family: "Oswald", sans-serif;
-    font-size: clamp(26px, 3.4vw, 40px);
+    font-size: clamp(28px, 3.6vw, 42px);
     font-weight: 700;
-    color: var(--dark);
-    letter-spacing: 0.5px;
-    line-height: 1.2;
+    color: #1a1a1a;
+    letter-spacing: 0.6px;
+    line-height: 1.15;
+    text-transform: uppercase;
 }
 
 .about-intro__title span {
-    color: var(--gray);
-    font-weight: 500;
+    color: #1a1a1a;
+    font-weight: 700;
 }
 
-/* Tabs */
+/* Tabs â€” centered; clip-path cut + border follows diagonal */
 .about-tabs {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 14px;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
 }
 
 .about-tab {
     appearance: none;
-    border: 2px solid var(--orange);
+    border: none;
+    background: var(--orange); /* shows as border on inactive */
+    color: var(--orange);
+    padding: 2px;
+    cursor: pointer;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.about-tab > span {
+    display: block;
     background: #fff;
     color: var(--orange);
     font-family: "Oswald", sans-serif;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0.4px;
-    padding: 12px 26px;
-    cursor: pointer;
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    text-transform: uppercase;
+    padding: 15px 30px 15px 26px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
-.about-tab:hover {
-    transform: translateY(-2px);
+.about-tab:hover > span {
+    background: #fff8ee;
 }
 
 .about-tab.is-active {
     background: var(--orange);
     color: #111;
-    border-color: var(--orange);
+}
+
+.about-tab.is-active > span {
+    background: var(--orange);
+    color: #111;
 }
 
 /* Panels */
@@ -1673,59 +1675,112 @@ section#steps {
     display: none !important;
 }
 
+.about-intro {
+    padding-top: 90px;
+    padding-bottom: 120px;
+    background: #f4f4f4;
+    overflow: visible;
+}
+
+.about-intro > .container {
+    overflow: visible;
+}
+
 .about-panel__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: 48px;
     align-items: center;
+    overflow: visible;
 }
 
+/*
+  Media collage (same on ALL tabs):
+  - back image bleeds to viewport LEFT edge + top-right diagonal cut
+  - front truck sits ON TOP, overlapping bottom of back image
+*/
 .about-panel__media {
     position: relative;
-    clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
-    overflow: hidden;
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
+    overflow: visible;
+    border-radius: 0;
+    clip-path: none;
+    box-shadow: none;
+    min-height: 520px;
+    margin-left: calc(92% - 50vw);
+    width: calc(50vw - 20px);
+    max-width: 720px;
+    z-index: 1;
 }
 
-.about-panel__media img {
+.about-panel__img--back {
     width: 100%;
-    height: 100%;
-    min-height: 420px;
+    height: 460px;
     object-fit: cover;
     display: block;
 }
 
+.about-panel__img--front,
+.about-panel__media .track-img {
+    position: absolute;
+    column-height: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: right bottom;
+    z-index: 3;
+    pointer-events: none;
+    right: -38%;
+    bottom: -110px;
+}
+
+.about-panel__content {
+    position: relative;
+    padding-left: 24px;
+    z-index: 2;
+}
+
+/* Thick orange vertical accent beside label + heading */
+.about-panel__content::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 5px;
+    height: 78%;
+    max-height: 210px;
+    background: var(--orange);
+    border-radius: 2px;
+}
+
 .about-panel__label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    display: block;
     font-family: "Oswald", sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.8px;
     color: var(--orange);
     margin-bottom: 14px;
+    text-transform: uppercase;
 }
 
 .about-panel__label::before {
-    content: "";
-    width: 3px;
-    height: 16px;
-    background: var(--orange);
+    display: none;
 }
 
 .about-panel__heading {
     font-family: "Oswald", sans-serif;
-    font-size: clamp(18px, 2vw, 24px);
+    font-size: clamp(18px, 2.15vw, 26px);
     font-weight: 700;
-    color: var(--dark);
+    color: #111;
     line-height: 1.35;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
     margin-bottom: 18px;
+    text-transform: uppercase;
 }
 
 .about-panel__content p {
-    color: #5c6169;
+    color: #555961;
     font-size: 15px;
     line-height: 1.75;
     margin-bottom: 14px;
@@ -1733,25 +1788,25 @@ section#steps {
 
 .about-checks {
     list-style: none;
-    margin-top: 22px;
+    margin-top: 26px;
     display: grid;
-    gap: 12px;
+    gap: 14px;
 }
 
 .about-checks li {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     font-family: "Oswald", sans-serif;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
-    color: var(--dark);
+    color: #1a1a1a;
     letter-spacing: 0.2px;
 }
 
 .about-checks__icon {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: var(--orange);
     color: #fff;
@@ -1765,31 +1820,17 @@ section#steps {
 /* --- Stats torn banner --- */
 .about-stats {
     position: relative;
-    background: var(--orange);
-    margin-top: 40px;
-    padding: 70px 0 64px;
+    background-image: url("../assets/img/about-status.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: 110% 100%;
+    padding: 100px 0;
+    overflow: hidden;
+    margin-top: -13px;
 }
 
 .about-stats__torn {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 28px;
-    background-repeat: repeat-x;
-    background-size: 120px 28px;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.about-stats__torn--top {
-    top: -14px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 18 L8 8 L16 16 L28 4 L40 14 L52 6 L64 18 L76 5 L88 15 L100 7 L112 16 L120 10 L120 0 L0 0 Z'/%3E%3C/svg%3E");
-}
-
-.about-stats__torn--bottom {
-    bottom: -14px;
-    transform: scaleY(-1);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 18 L8 8 L16 16 L28 4 L40 14 L52 6 L64 18 L76 5 L88 15 L100 7 L112 16 L120 10 L120 0 L0 0 Z'/%3E%3C/svg%3E");
+    display: none;
 }
 
 .about-stats__inner {
@@ -1912,25 +1953,23 @@ section#steps {
 /* --- Why choose us --- */
 .about-why {
     position: relative;
-    padding: 100px 0 120px;
+    padding: 110px 0 200px;
     overflow: hidden;
-    background: #121317;
+    background: #ffffff;
 }
 
 .about-why__bg {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: center right;
-    opacity: 0.18;
-    filter: grayscale(0.4);
+    background-position: center;
+    background-size: 100% 100%;
 }
 
 .about-why::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(18, 19, 23, 0.96) 0%, rgba(18, 19, 23, 0.78) 55%, rgba(18, 19, 23, 0.55) 100%);
+    /* content: ""; */
+    /* position: absolute; */
+    /* inset: 0; */
+    /* background: linear-gradient(90deg, rgba(18, 19, 23, 0.96) 0%, rgba(18, 19, 23, 0.78) 55%, rgba(18, 19, 23, 0.55) 100%); */
 }
 
 .about-why__inner {
@@ -1977,8 +2016,7 @@ section#steps {
 
 .why-card {
     position: relative;
-    background: rgba(35, 38, 46, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #363636;
     padding: 28px 16px 22px;
     text-align: center;
     min-height: 150px;
@@ -1988,6 +2026,8 @@ section#steps {
     justify-content: center;
     gap: 12px;
     transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    border: 1px solid #9D9D9D;
+    border-radius: 10px;
 }
 
 .why-card:hover {
@@ -2000,16 +2040,18 @@ section#steps {
     position: absolute;
     top: 10px;
     left: 10px;
-    width: 26px;
-    height: 26px;
-    background: var(--orange);
-    color: #111;
+    width: 30px;
+    height: 30px;
+    background: #4D4D4D;
+    color: #ffffff;
     font-family: "Oswald", sans-serif;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid #848484 !important;
+    border-radius: 50%;
 }
 
 .why-card i {
@@ -2026,21 +2068,11 @@ section#steps {
     line-height: 1.3;
 }
 
-.about-why__slash {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 64px;
-    background: var(--orange);
-    clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%);
-    z-index: 2;
-}
-
 /* --- Brands --- */
 .about-brands {
     background: #fff;
     padding-top: 80px;
+    padding-bottom: 200px;
 }
 
 .brand-group {
@@ -2121,6 +2153,9 @@ section#steps {
     overflow: hidden;
     max-height: 320px;
 }
+section.features.section.about{
+    padding: 100px 0;
+}
 
 .about-brands__banner img {
     width: 100%;
@@ -2129,6 +2164,308 @@ section#steps {
     object-position: center;
 }
 
-.page-about .header.scrolled {
-    background: rgba(23, 24, 28, 0.98);
+/* =========================================================
+   SERVICES PAGE
+   ========================================================= */
+.svc-page {
+    background: #fff;
+    padding-top: 80px;
+    padding-bottom: 90px;
+}
+
+.svc-page__head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 48px;
+}
+
+.svc-page__eyebrow {
+    display: block;
+    font-family: "Oswald", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--orange);
+    margin-bottom: 10px;
+}
+
+.svc-page__title {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.svc-page__text {
+    color: #5c6169;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.svc-page__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+/* Service cards ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â vector badge with circular image cutout */
+.svc-item {
+    background: #1a1a1a;
+    border-radius: 22px;
+    padding: 14px 14px 24px;
+    overflow: visible;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.svc-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+}
+
+.svc-item:nth-child(13) {
+    grid-column: 2;
+}
+
+.svc-item:nth-child(14) {
+    grid-column: 3;
+}
+
+.svc-item__media {
+    position: relative;
+    z-index: 1;
+    border-radius: 16px;
+    overflow: visible;
+    background: #1a1a1a;
+}
+
+.svc-item__media img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+    transition: transform 0.4s ease;
+    /* Circular cutout at bottom-right for vector badge */
+    -webkit-mask-image: radial-gradient(
+        circle 34px at calc(100% - 14px) calc(100% + 8px),
+        transparent 32px,
+        #000 33.5px
+    );
+    mask-image: radial-gradient(
+        circle 34px at calc(100% - 14px) calc(100% + 8px),
+        transparent 32px,
+        #000 33.5px
+    );
+}
+
+.svc-item:hover .svc-item__media img {
+    transform: scale(1.03);
+}
+
+.svc-item__media::after {
+    display: none;
+}
+
+/* Vector badge ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â orange circle + white ring + black icon */
+.svc-item__icon {
+    position: absolute;
+    right: 4px;
+    bottom: -22px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #111;
+    border: 3px solid #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+    box-sizing: border-box;
+    box-shadow: none;
+    z-index: 3;
+}
+
+.svc-item__icon i {
+    color: #111;
+    line-height: 1;
+}
+
+.svc-item__title {
+    font-family: "Oswald", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.15px;
+    line-height: 1.25;
+    padding: 34px 4px 2px;
+    margin: 0;
+}
+
+/* =========================================================
+   CONTACT PAGE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Reach Us
+   ========================================================= */
+.contact-reach {
+    background: #f4f5f7;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.contact-reach__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.contact-reach__media {
+    overflow: hidden;
+    border-radius: 0 90px 0 90px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+}
+
+.contact-reach__media img {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+.contact-reach__label {
+    display: block;
+    font-family: "Oswald", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--orange);
+    margin-bottom: 10px;
+}
+
+.contact-reach__title {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.contact-reach__text {
+    color: #5c6169;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 520px;
+}
+
+.contact-cards {
+    display: grid;
+    gap: 16px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #fff;
+    padding: 20px 22px;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+}
+
+.contact-card__icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: var(--dark);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    border-radius: 6px;
+}
+
+.contact-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.contact-card__body strong {
+    font-family: "Oswald", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: 0.2px;
+    line-height: 1.35;
+}
+
+.contact-card__body strong a {
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+.contact-card__body strong a:hover {
+    color: var(--orange);
+}
+
+.contact-card__sep {
+    margin: 0 6px;
+    color: #999;
+    font-weight: 400;
+}
+
+.contact-card__body > span {
+    font-size: 13px;
+    color: #7a7f87;
+}
+
+.contact-card__body--split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    width: 100%;
+}
+
+.contact-card__body--split em {
+    display: block;
+    font-family: "Oswald", sans-serif;
+    font-style: normal;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.contact-card__body--split p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #555961;
+    margin: 0;
+}
+
+.page-contact .appointment__media {
+    display: none;
 }

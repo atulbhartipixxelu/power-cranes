@@ -6,7 +6,7 @@
 /* =========================================================
    LARGE TABLET / SMALL LAPTOP  (<= 1024px)
    ========================================================= */
-@media (max-width: 1024px) {
+   @media (max-width: 1024px) {
     .container {
         max-width: 960px;
     }
@@ -249,7 +249,11 @@
     }
 
     .section {
-        padding: 55px 0;
+        padding: 20px 0 100px!important;
+    }
+
+    .header {
+        height: 66px;
     }
 
     .header__inner {
@@ -302,13 +306,13 @@
     }
 
     .services {
-        padding: 70px 0 90px;
+        padding: 70px 0 150px;
         background-size: cover;
         background-position: center;
     }
 
     .service-card {
-        flex: 0 0 78vw;
+        flex: 0 0 65vw;
     }
 
     .service-card__media {
@@ -381,7 +385,7 @@
 
     /* Steps */
     .steps__grid {
-        gap: 36px;
+        gap: 8px;
         grid-template-columns: 1fr;
         max-width: 320px;
         margin: 0 auto;
@@ -436,11 +440,13 @@
     .overview__title {
         font-size: 24px;
         padding-left: 16px;
+        color: #000;
     }
 
     .overview__text {
         padding-left: 16px;
         font-size: 14px;
+        color: #3d3b3b;
     }
 
     .overview__bar {
@@ -532,7 +538,7 @@
 }
 
 /* =========================================================
-   ABOUT PAGE — Tablet / iPad
+   ABOUT PAGE â€” Tablet / iPad
    ========================================================= */
 @media (max-width: 992px) {
     .page-hero {
@@ -549,11 +555,33 @@
 
     .about-panel__grid {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 48px;
     }
 
-    .about-panel__media img {
-        min-height: 320px;
+    .about-panel__media {
+        margin-left: calc(50% - 50vw);
+        width: min(520px, calc(100vw - 24px));
+        max-width: none;
+        min-height: 420px;
+    }
+
+    .about-panel__img--back,
+    .about-panel__media > img:only-child {
+        height: 340px;
+        clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+    }
+
+    .about-panel__img--front,
+    .about-panel__media .track-img {
+        left: 0;
+        right: auto;
+        width: 90%;
+        max-width: 520px;
+        bottom: -28px;
+    }
+
+    .about-panel__content {
+        padding-left: 18px;
     }
 
     .about-stats__inner {
@@ -584,7 +612,7 @@
 }
 
 /* =========================================================
-   ABOUT PAGE — Mobile
+   ABOUT PAGE â€” Mobile
    ========================================================= */
 @media (max-width: 600px) {
     .page-hero__title {
@@ -601,23 +629,58 @@
 
     .about-tabs {
         flex-direction: column;
+        align-items: stretch;
         gap: 10px;
     }
 
     .about-tab {
         width: 100%;
         text-align: center;
-        clip-path: none;
-        border-radius: 4px;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+        padding: 2px;
+    }
+
+    .about-tab > span {
+        padding: 12px 20px;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    }
+
+    .about-tab.is-active {
+        padding: 2px;
     }
 
     .about-panel__media {
-        clip-path: none;
-        border-radius: 8px;
+        margin-left: calc(50% - 50vw);
+        width: calc(100vw - 16px);
+        min-height: 340px;
     }
 
-    .about-panel__media img {
-        min-height: 240px;
+    .about-panel__img--back,
+    .about-panel__media > img:only-child {
+        height: 260px;
+        clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+    }
+
+    .about-panel__img--front,
+    .about-panel__media .track-img {
+        left: 0;
+        right: auto;
+        width: 92%;
+        max-width: none;
+        bottom: -16px;
+    }
+
+    .about-panel__content {
+        padding-left: 16px;
+    }
+
+    .about-panel__content::before {
+        width: 4px;
+        max-height: 160px;
+    }
+
+    .about-checks li {
+        font-size: 14px;
     }
 
     .about-stats {
@@ -682,5 +745,135 @@
         height: 200px;
         max-height: 200px;
         border-radius: 12px;
+    }
+}
+
+/* =========================================================
+   CONTACT PAGE â€” Responsive
+   ========================================================= */
+@media (max-width: 992px) {
+    .svc-page__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .svc-item:nth-child(13),
+    .svc-item:nth-child(14) {
+        grid-column: auto;
+    }
+
+    .contact-reach__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .contact-reach__media {
+        max-width: 560px;
+        border-radius: 0 70px 0 70px;
+    }
+
+    .contact-reach__media img {
+        min-height: 340px;
+    }
+
+    .contact-card__body--split {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .svc-page {
+        padding-top: 56px;
+        padding-bottom: 60px;
+    }
+
+    .svc-page__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .svc-item {
+        padding: 10px 10px 18px;
+        border-radius: 16px;
+    }
+
+    .svc-item__media img {
+        height: 130px;
+        border-radius: 12px;
+        -webkit-mask-image: radial-gradient(
+            circle 26px at calc(100% - 10px) calc(100% + 6px),
+            transparent 24px,
+            #000 25.5px
+        );
+        mask-image: radial-gradient(
+            circle 26px at calc(100% - 10px) calc(100% + 6px),
+            transparent 24px,
+            #000 25.5px
+        );
+    }
+
+    .svc-item__media::after {
+        display: none;
+    }
+
+    .svc-item__icon {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+        right: 2px;
+        bottom: -16px;
+        border-width: 2px;
+    }
+
+    .svc-item__title {
+        font-size: 14px;
+        padding: 26px 2px 0;
+    }
+
+    .contact-reach {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .contact-reach__media {
+        border-radius: 0 48px 0 48px;
+        max-width: none;
+    }
+
+    .contact-reach__media img {
+        min-height: 260px;
+    }
+
+    .contact-card {
+        padding: 16px;
+    }
+
+    .contact-card__icon {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+    }
+
+    .contact-card__body strong {
+        font-size: 15px;
+    }
+
+    .contact-card__sep {
+        display: block;
+        margin: 2px 0;
+        opacity: 0;
+        height: 0;
+        overflow: hidden;
+    }
+
+    .contact-card__body strong a {
+        display: block;
+    }
+    p.feature-card__text {
+        margin: 0;
+    }
+    .feature-card__body {
+        height: auto;
     }
 }
