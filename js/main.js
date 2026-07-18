@@ -9,18 +9,41 @@ document.addEventListener("DOMContentLoaded", function () {
     const menuToggle = document.getElementById("menuToggle");
     const nav = document.getElementById("nav");
 
-    menuToggle.addEventListener("click", function () {
-        nav.classList.toggle("open");
-        menuToggle.classList.toggle("open");
-    });
+    function setMenuOpen(isOpen) {
+        if (!nav || !menuToggle) return;
+        nav.classList.toggle("open", isOpen);
+        menuToggle.classList.toggle("open", isOpen);
+        document.body.classList.toggle("menu-open", isOpen);
+        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
 
-    /* Close menu when a link is clicked */
-    document.querySelectorAll(".nav__link, .nav__cta").forEach(function (link) {
-        link.addEventListener("click", function () {
-            nav.classList.remove("open");
-            menuToggle.classList.remove("open");
+    if (menuToggle && nav) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-controls", "nav");
+
+        menuToggle.addEventListener("click", function () {
+            setMenuOpen(!nav.classList.contains("open"));
         });
-    });
+
+        /* Close menu when a link is clicked */
+        document.querySelectorAll(".nav__link, .nav__cta").forEach(function (link) {
+            link.addEventListener("click", function () {
+                setMenuOpen(false);
+            });
+        });
+
+        /* Close on backdrop click */
+        document.addEventListener("click", function (e) {
+            if (!document.body.classList.contains("menu-open")) return;
+            if (nav.contains(e.target) || menuToggle.contains(e.target)) return;
+            setMenuOpen(false);
+        });
+
+        /* Close on Escape */
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") setMenuOpen(false);
+        });
+    }
 
     /* ---------- Header sticky on scroll (smooth) + back-to-top ---------- */
     const header = document.getElementById("header");
@@ -35,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (!toTop) return;
-        if (window.scrollY > 500) {
+        if (window.scrollY > 400) {
             toTop.classList.add("show");
         } else {
             toTop.classList.remove("show");
@@ -45,6 +68,13 @@ document.addEventListener("DOMContentLoaded", function () {
     updateStickyHeader();
     window.addEventListener("scroll", updateStickyHeader, { passive: true });
     window.addEventListener("load", updateStickyHeader);
+
+    if (toTop) {
+        toTop.addEventListener("click", function (e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
 
     /* ---------- About page tabs ---------- */
     const aboutTabs = document.querySelectorAll(".about-tab");
